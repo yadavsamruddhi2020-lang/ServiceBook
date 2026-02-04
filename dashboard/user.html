@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+
+  <!-- ✅ CSS LINK -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <h2>User Dashboard</h2>
+      <div>
+        <a href="user-bookings.html">📄 My Bookings</a>
+      </div>
+    </div>
+
+    <!-- HERO / INTRO SECTION -->
+    <div class="hero">
+      <h1>Find the perfect service</h1>
+      <p>Browse our curated list of top-rated local providers.</p>
+    </div>
+
+    <!-- SERVICE GRID -->
+    <div id="serviceList" class="service-grid"></div>
+
+  </div>
+
+  <!-- ✅ ALL JS MUST BE INSIDE MODULE SCRIPT -->
+  <script type="module">
+    import { protectPage } from "../js/main.js";
+    import { getServices, bookService } from "../js/service.js";
+
+    // Protect user page
+    protectPage("USER");
+
+    const list = document.getElementById("serviceList");
+
+    getServices().then(services => {
+
+      if (services.length === 0) {
+        list.innerHTML = "<p>No services available</p>";
+        return;
+      }
+
+      services.forEach(service => {
+        const div = document.createElement("div");
+        div.className = "service-card";
+
+        div.innerHTML = `
+          <div class="service-img"
+               style="background-image: url('https://source.unsplash.com/600x400/?${service.name}')">
+          </div>
+
+          <div class="service-content">
+            <h3>${service.name}</h3>
+            <p>${service.description}</p>
+            <div class="price">₹${service.price}</div>
+            <button class="bookBtn" data-id="${service.id}">
+              Book Now →
+            </button>
+          </div>
+        `;
+
+        list.appendChild(div);
+      });
+
+      // Attach Book button events
+      document.querySelectorAll(".bookBtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          bookService(btn.dataset.id);
+        });
+      });
+
+    }).catch(err => {
+      console.error(err);
+    });
+  </script>
+
+</body>
+</html>

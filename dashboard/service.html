@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Service</title>
+
+  <!-- ✅ CSS LINK -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- ✅ CENTERED CARD LAYOUT -->
+  <div class="auth-container">
+
+    <div class="auth-card">
+
+      <h2 class="app-title">Add New Service</h2>
+      <p class="subtitle">Provide details about the service you offer</p>
+
+      <input
+        type="text"
+        id="serviceName"
+        placeholder="Service Name"
+      >
+
+      <textarea
+        id="description"
+        placeholder="Service Description"
+        style="width:100%; padding:12px; margin-bottom:15px; border-radius:8px; border:1px solid #e5e7eb; font-size:14px;"
+      ></textarea>
+
+      <input
+        type="number"
+        id="price"
+        placeholder="Price (₹)"
+      >
+
+      <div class="login-actions">
+        <button id="addServiceBtn" class="primary-btn">
+          Add Service
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ✅ JS (LOGIC UNCHANGED) -->
+  <script type="module">
+    import { protectPage } from "../js/main.js";
+    import { addService } from "../js/service.js";
+
+    // Only PROVIDER can access
+    protectPage("PROVIDER");
+
+    document.getElementById("addServiceBtn").addEventListener("click", () => {
+      addService(
+        document.getElementById("serviceName").value.trim(),
+        document.getElementById("description").value.trim(),
+        document.getElementById("price").value.trim()
+      );
+    });
+  </script>
+
+</body>
+</html>

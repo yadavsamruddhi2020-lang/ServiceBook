@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+
+  <!-- ✅ CSS LINK -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ✅ CENTERED AUTH LAYOUT -->
+  <div class="auth-container">
+    <div class="auth-card">
+
+      <h2 class="app-title">Create Account</h2>
+      <p class="subtitle">Sign up to start using local services</p>
+
+      <input type="text" id="name" placeholder="Full Name">
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+
+      <select id="role">
+        <option value="USER">User</option>
+        <option value="PROVIDER">Service Provider</option>
+      </select>
+
+      <div class="login-actions">
+        <button id="registerBtn" class="primary-btn">Create Account</button>
+      </div>
+
+      <p class="switch-text">
+        Already have an account?
+        <a href="login.html">Login</a>
+      </p>
+
+    </div>
+  </div>
+
+  <!-- ✅ JS -->
+  <script type="module">
+    import { registerUser } from "./js/auth.js";
+
+    document.getElementById("registerBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const role = document.getElementById("role").value;
+
+      if (!name || !email || !password) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      registerUser(name, email, password, role);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Provider Bookings</title>
+
+  <!-- ✅ CSS LINK -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <h2>Booking Requests</h2>
+    </div>
+
+    <!-- BOOKINGS LIST -->
+    <div id="bookingList" class="service-grid"></div>
+
+  </div>
+
+  <!-- ✅ JS (LOGIC UNCHANGED) -->
+  <script type="module">
+    import { protectPage } from "../js/main.js";
+    import { getProviderBookings, updateBookingStatus } from "../js/booking.js";
+
+    protectPage("PROVIDER");
+
+    const list = document.getElementById("bookingList");
+
+    getProviderBookings().then(bookings => {
+
+      if (bookings.length === 0) {
+        list.innerHTML = "<p>No booking requests</p>";
+        return;
+      }
+
+      bookings.forEach(b => {
+        const div = document.createElement("div");
+        div.className = "booking-card";
+
+        div.innerHTML = `
+          <h3>${b.serviceName}</h3>
+
+          <p>
+            <strong>Status:</strong>
+            <span class="status ${b.status.toLowerCase()}">
+              ${b.status}
+            </span>
+          </p>
+
+          <div class="login-actions">
+            <button onclick="accept('${b.id}')">Accept</button>
+            <button class="secondary-btn" onclick="reject('${b.id}')">Reject</button>
+          </div>
+        `;
+
+        list.appendChild(div);
+      });
+
+    });
+
+    window.accept = (id) => updateBookingStatus(id, "ACCEPTED");
+    window.reject = (id) => updateBookingStatus(id, "REJECTED");
+  </script>
+
+</body>
+</html>

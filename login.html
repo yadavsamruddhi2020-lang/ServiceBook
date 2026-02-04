@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ServiceFlow | Login</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+  <div class="auth-card">
+
+    <!-- APP TITLE -->
+    <div class="app-title">
+      🔧 <strong>ServiceFlow</strong>
+    </div>
+
+    <h2>Welcome Back</h2>
+    <p class="subtitle">
+      Enter your credentials to access your account.
+    </p>
+
+    <!-- EMAIL -->
+    <input
+      type="email"
+      id="email"
+      placeholder="Email"
+    >
+
+    <!-- PASSWORD -->
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+    >
+
+    <!-- BUTTONS -->
+    <div class="login-actions">
+      <button id="loginUserBtn" class="primary-btn">
+        Login as User
+      </button>
+
+      <button id="loginProviderBtn" class="secondary-btn">
+        Login as Provider
+      </button>
+    </div>
+
+    <p class="switch-text">
+      Don’t have an account?
+      <a href="register.html">Sign up</a>
+    </p>
+
+  </div>
+
+</div>
+
+<!-- JS (LOGIC UNCHANGED) -->
+<script type="module">
+  import { loginUser } from "./js/auth.js";
+
+  function handleLogin() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!email || !password) {
+      alert("Please enter email and password");
+      return;
+    }
+
+    loginUser(email, password);
+  }
+
+  document.getElementById("loginUserBtn")
+    .addEventListener("click", handleLogin);
+
+  document.getElementById("loginProviderBtn")
+    .addEventListener("click", handleLogin);
+</script>
+
+</body>
+</html>

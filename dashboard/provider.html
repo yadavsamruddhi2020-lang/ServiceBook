@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Provider Dashboard</title>
+
+  <!-- ✅ CSS LINK -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <h2>Provider Dashboard</h2>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <!-- ACTION CARDS -->
+    <div class="service-grid">
+
+      <div class="booking-card">
+        <h3>➕ Add Service</h3>
+        <p>Add a new service that you provide.</p>
+        <a href="service.html">Go to Add Service →</a>
+      </div>
+
+      <div class="booking-card">
+        <h3>📋 View Bookings</h3>
+        <p>Manage customer booking requests.</p>
+        <a href="provider-bookings.html">View Booking Requests →</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ✅ JS (LOGIC UNCHANGED) -->
+  <script type="module">
+    import { protectPage } from "../js/main.js";
+    import { logoutUser } from "../js/auth.js";
+
+    // Protect provider dashboard
+    protectPage("PROVIDER");
+
+    // Logout
+    document.getElementById("logoutBtn")
+      .addEventListener("click", logoutUser);
+  </script>
+
+</body>
+</html>

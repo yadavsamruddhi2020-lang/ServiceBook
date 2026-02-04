@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+
+  <!-- ✅ CSS LINK -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <h2>Admin Dashboard</h2>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="booking-card">
+      <p>Welcome, Admin 👋</p>
+      <p>You can monitor users, providers, and bookings from this dashboard.</p>
+    </div>
+
+  </div>
+
+  <!-- ✅ JS (LOGIC UNCHANGED) -->
+  <script type="module">
+    import { protectPage } from "../js/main.js";
+    import { logoutUser } from "../js/auth.js";
+
+    // Protect admin dashboard
+    protectPage("ADMIN");
+
+    // Logout functionality
+    document.getElementById("logoutBtn")
+      .addEventListener("click", logoutUser);
+  </script>
+
+</body>
+</html>
